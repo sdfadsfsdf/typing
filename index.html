@@ -1,0 +1,771 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英語タイピング・ドリル｜中学3年間</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --night:#101A2B;
+  --night-2:#17233A;
+  --night-3:#1F2E49;
+  --paper:#F6F4EC;
+  --rule-l:#B9CBDE;
+  --rule-s:#6E93B8;
+  --margin:#E05B4F;
+  --ink:#16243D;
+  --go:#2FBF8F;
+  --stop:#FF6F61;
+  --pencil:#F5B841;
+  --muted:#8A9BB5;
+  --muted-2:#5C6E8A;
+
+  --rowh:76px;
+  --tf:34px;
+
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 620px at 50% -12%, #1D2C47 0%, transparent 62%),
+    var(--night);
+  color:#E8EEF7;
+  font-family:var(--jp);
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.mark{
+  font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.22em;
+  color:var(--pencil);border:1.5px solid rgba(245,184,65,.45);
+  padding:5px 10px;border-radius:4px;
+}
+h1{font-size:20px;font-weight:900;margin:0;letter-spacing:.02em}
+.sub{font-size:13px;color:var(--muted);margin-left:auto}
+
+/* ---------- notebook (signature) ---------- */
+.notebook{
+  position:relative;
+  background:var(--paper);
+  border-radius:6px;
+  padding:22px 26px 22px 60px;
+  box-shadow:0 22px 44px -20px rgba(0,0,0,.72), 0 2px 0 rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.notebook::before{ /* red margin */
+  content:"";position:absolute;left:38px;top:0;bottom:0;width:1.5px;
+  background:var(--margin);opacity:.55;
+}
+.notebook::after{ /* punch holes feel */
+  content:"";position:absolute;left:0;top:0;bottom:0;width:38px;
+  background:linear-gradient(90deg, rgba(22,36,61,.07), transparent);
+}
+.lines{
+  position:relative;
+  min-height:var(--rowh);
+  background-image:repeating-linear-gradient(to bottom,
+    transparent 0 17px, var(--rule-l) 17px 18px,
+    transparent 18px 31px, var(--rule-l) 31px 32px,
+    transparent 32px 49px, var(--rule-s) 49px 51px,
+    transparent 51px 61px, var(--rule-l) 61px 62px,
+    transparent 62px var(--rowh));
+  background-size:100% var(--rowh);
+}
+.line-text{
+  font-family:var(--mono);font-weight:500;font-size:var(--tf);
+  line-height:var(--rowh);
+  color:var(--ink);
+  word-break:normal;
+}
+.w{white-space:nowrap}
+.ch{display:inline-block;position:relative;transition:color .06s linear}
+.ch.todo{color:rgba(22,36,61,.26)}
+.ch.done{color:var(--ink)}
+.ch.slip{color:#C0453A}
+.ch.now{color:var(--ink)}
+.ch.now::after{
+  content:"";position:absolute;left:-1px;right:-1px;bottom:14px;height:4px;
+  background:var(--pencil);border-radius:2px;
+  animation:blink 1s steps(2,start) infinite;
+}
+.hide .ch.todo,.hide .ch.now{color:transparent}
+.hide .ch.now::after{opacity:.9}
+@keyframes blink{50%{opacity:.15}}
+.notebook.shake{animation:shake .16s linear}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .ch.now::after{animation:none}
+  .notebook.shake{animation:none}
+}
+
+/* ---------- setup ---------- */
+.lede{font-size:15px;line-height:1.9;color:#C6D3E4;margin:24px 0 30px;max-width:60ch}
+.lede b{color:#fff;font-weight:700}
+
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-size:12px;letter-spacing:.16em;color:var(--muted);font-family:var(--mono);font-weight:700;margin-bottom:10px;padding:0}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{
+  background:var(--night-2);color:#CBD8E9;border:1.5px solid #2B3C5C;
+  padding:11px 17px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;
+  transition:background .13s, border-color .13s, color .13s;
+}
+.chip:hover{border-color:#43587D}
+.chip[aria-pressed="true"]{background:var(--pencil);border-color:var(--pencil);color:#2A1E06}
+.chip small{display:block;font-weight:400;font-size:11px;opacity:.75;margin-top:1px}
+
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:flex-start;gap:11px;font-size:14px;color:#C6D3E4;cursor:pointer;line-height:1.5}
+.opt input{width:19px;height:19px;accent-color:var(--pencil);margin:1px 0 0;flex:none;cursor:pointer}
+.opt span small{display:block;color:var(--muted-2);font-size:12px;margin-top:2px}
+
+.start{
+  margin-top:8px;width:100%;
+  background:var(--pencil);color:#2A1E06;border:0;border-radius:8px;
+  padding:19px;font-size:18px;font-weight:900;cursor:pointer;letter-spacing:.04em;
+  box-shadow:0 12px 26px -12px rgba(245,184,65,.6);
+  transition:transform .1s, filter .13s;
+}
+.start:hover{filter:brightness(1.06)}
+.start:active{transform:translateY(2px)}
+
+.best{margin-top:16px;font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:center}
+.best b{color:var(--pencil)}
+
+/* ---------- play ---------- */
+.hud{display:flex;gap:8px;align-items:stretch;margin-bottom:18px;flex-wrap:wrap}
+.cell{
+  background:var(--night-2);border:1.5px solid #26354F;border-radius:7px;
+  padding:9px 14px;min-width:78px;
+}
+.cell dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted-2);margin:0}
+.cell dd{margin:2px 0 0;font-family:var(--mono);font-weight:700;font-size:19px;color:#EAF1FA;line-height:1.1}
+.cell.hot dd{color:var(--pencil)}
+.cell.bad dd{color:var(--stop)}
+.quit{margin-left:auto;background:none;border:1.5px solid #2B3C5C;color:var(--muted);
+  border-radius:7px;padding:0 15px;font-size:13px;cursor:pointer}
+.quit:hover{color:#DCE6F3;border-color:#43587D}
+
+.prompt{
+  font-size:23px;font-weight:700;line-height:1.55;color:#fff;
+  margin:0 0 16px;min-height:1.6em;
+}
+.prompt .kind{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--pencil);
+  display:block;margin-bottom:7px;font-weight:700;
+}
+
+.tools{display:flex;gap:9px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.tool{
+  background:var(--night-2);border:1.5px solid #2B3C5C;color:#CBD8E9;
+  border-radius:7px;padding:10px 15px;font-size:13.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.tool:hover{border-color:#43587D}
+.dots{display:flex;gap:5px;margin-left:auto;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:#2B3C5C}
+.dot.done{background:var(--go)}
+.dot.miss{background:var(--stop)}
+.dot.now{background:var(--pencil);transform:scale(1.35)}
+
+#catcher{position:fixed;opacity:0;pointer-events:none;top:-100px;left:0;width:1px;height:1px}
+
+/* ---------- result ---------- */
+.rank{
+  font-family:var(--mono);font-weight:700;font-size:78px;line-height:1;
+  color:var(--pencil);margin:0;letter-spacing:-.03em;
+}
+.rankNote{color:var(--muted);font-size:14px;margin:6px 0 26px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:26px}
+.score{background:var(--night-2);border:1.5px solid #26354F;border-radius:8px;padding:15px 17px}
+.score dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted-2);margin:0}
+.score dd{margin:5px 0 0;font-family:var(--mono);font-weight:700;font-size:29px;color:#fff;line-height:1}
+.score dd em{font-style:normal;font-size:13px;color:var(--muted);margin-left:4px}
+
+.review{background:var(--night-2);border:1.5px solid #26354F;border-radius:8px;padding:17px 19px;margin-bottom:24px}
+.review h2{font-size:13px;margin:0 0 12px;color:var(--pencil);letter-spacing:.04em}
+.review ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.review li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+.review .en{font-family:var(--mono);font-weight:700;color:#fff}
+.review .ja{color:var(--muted)}
+.review .n{font-family:var(--mono);font-size:12px;color:var(--stop);margin-left:auto}
+.allgood{color:var(--go);font-size:14px;margin:0}
+
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .start{flex:1 1 220px;width:auto}
+.ghost{
+  flex:0 0 auto;background:none;border:1.5px solid #2B3C5C;color:#CBD8E9;
+  border-radius:8px;padding:19px 24px;font-size:15px;font-weight:700;cursor:pointer;
+}
+.ghost:hover{border-color:#43587D}
+
+.hidden{display:none !important}
+
+@media (max-width:640px){
+  :root{--rowh:58px;--tf:24px}
+  .lines{
+    background-image:repeating-linear-gradient(to bottom,
+      transparent 0 14px, var(--rule-l) 14px 15px,
+      transparent 15px 23px, var(--rule-l) 23px 24px,
+      transparent 24px 36px, var(--rule-s) 36px 38px,
+      transparent 38px 42px, var(--rule-l) 42px 43px,
+      transparent 43px var(--rowh));
+  }
+  .wrap{padding:20px 14px 48px}
+  .notebook{padding:16px 16px 16px 44px}
+  .notebook::before{left:28px}
+  .notebook::after{width:28px}
+  .prompt{font-size:19px}
+  .rank{font-size:60px}
+  h1{font-size:17px}
+  .sub{width:100%;margin-left:0}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="mark">TYPE &amp; LEARN</span>
+    <h1>英語タイピング・ドリル</h1>
+    <span class="sub">中学3年間の単語と英文</span>
+  </header>
+
+  <!-- ============ SETUP ============ -->
+  <section id="setup">
+    <div class="notebook" id="demoBook">
+      <div class="lines"><div class="line-text" id="demoText"></div></div>
+    </div>
+
+    <p class="lede">
+      日本語を見て、<b>英語を声で聞いて、そのまま指で打つ</b>。書くより速く回せるので、
+      1回3分でも単語とつづりがどんどん残ります。まちがえた文字では先に進めないので、
+      あいまいなスペルがその場で直ります。
+    </p>
+
+    <fieldset>
+      <legend>LEVEL</legend>
+      <div class="chips" id="lv" role="group" aria-label="学年をえらぶ"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>MODE</legend>
+      <div class="chips" id="md" role="group" aria-label="モードをえらぶ"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>LENGTH</legend>
+      <div class="chips" id="ln" role="group" aria-label="問題数をえらぶ"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>OPTIONS</legend>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" id="optSpeak" checked>
+          <span>英語を自動で読み上げる<small>問題が出たときに音声が流れます</small></span></label>
+        <label class="opt"><input type="checkbox" id="optHide">
+          <span>英語をかくす（チャレンジ）<small>つづりを思い出しながら打つ。Hint キーでのぞけます</small></span></label>
+        <label class="opt"><input type="checkbox" id="optCase">
+          <span>大文字も正確に打つ<small>Shift の練習になります。オフなら小文字でもOK</small></span></label>
+        <label class="opt"><input type="checkbox" id="optSound" checked>
+          <span>効果音を鳴らす</span></label>
+      </div>
+    </fieldset>
+
+    <button class="start" id="go">スタート</button>
+    <p class="best" id="best"></p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="play" class="hidden">
+    <div class="hud">
+      <dl class="cell"><dt>Q</dt><dd id="hQ">1/10</dd></dl>
+      <dl class="cell"><dt>TIME</dt><dd id="hT">0.0</dd></dl>
+      <dl class="cell" id="cellMiss"><dt>MISS</dt><dd id="hM">0</dd></dl>
+      <dl class="cell hot"><dt>STREAK</dt><dd id="hS">0</dd></dl>
+      <button class="quit" id="quit">やめる</button>
+    </div>
+
+    <p class="prompt"><span class="kind" id="kind">JAPANESE</span><span id="ja"></span></p>
+
+    <div class="notebook" id="book">
+      <div class="lines"><div class="line-text" id="target"></div></div>
+    </div>
+
+    <div class="tools">
+      <button class="tool" id="say">🔊 もう一度きく</button>
+      <button class="tool" id="hint">👀 ちょっと見る</button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <input id="catcher" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true" tabindex="-1">
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" class="hidden">
+    <p class="rank" id="rank">A</p>
+    <p class="rankNote" id="rankNote"></p>
+    <dl class="scores">
+      <div class="score"><dt>SPEED</dt><dd id="sSpeed">0<em>文字/分</em></dd></div>
+      <div class="score"><dt>ACCURACY</dt><dd id="sAcc">0<em>%</em></dd></div>
+      <div class="score"><dt>TIME</dt><dd id="sTime">0<em>秒</em></dd></div>
+      <div class="score"><dt>TYPED</dt><dd id="sChar">0<em>文字</em></dd></div>
+    </dl>
+    <div class="review" id="review"></div>
+    <div class="row">
+      <button class="start" id="again">もう一度</button>
+      <button class="ghost" id="back">設定にもどる</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ==================================================================
+   DATA — 中学英語（単語 / 英文）
+   ================================================================== */
+const WORDS = {
+  g1:[["run","走る"],["eat","食べる"],["book","本"],["school","学校"],["teacher","先生"],
+      ["friend","友だち"],["family","家族"],["water","水"],["apple","りんご"],["dog","犬"],
+      ["cat","ねこ"],["music","音楽"],["city","都市"],["country","国"],["morning","朝"],
+      ["night","夜"],["today","今日"],["every","毎～"],["favorite","お気に入りの"],["play","（スポーツを）する"],
+      ["study","勉強する"],["live","住む"],["want","ほしい"],["like","好き"],["know","知っている"],
+      ["small","小さい"],["large","大きい"],["happy","うれしい"],["busy","いそがしい"],["together","いっしょに"],
+      ["always","いつも"],["usually","たいてい"],["sometimes","ときどき"],["breakfast","朝食"],["lunch","昼食"],
+      ["dinner","夕食"],["station","駅"],["library","図書館"],["hospital","病院"],["park","公園"],
+      ["science","理科"],["English","英語"],["Japanese","日本語"],["math","数学"],["birthday","誕生日"],
+      ["summer","夏"],["winter","冬"],["spring","春"],["brother","兄・弟"],["sister","姉・妹"],
+      ["mother","母"],["father","父"],["subject","教科"],["practice","練習する"],["listen","聞く"],
+      ["watch","見る"],["write","書く"],["read","読む"],["speak","話す"],["help","手伝う"],
+      ["use","使う"],["make","作る"],["take","取る"],["come","来る"],["buy","買う"],
+      ["open","開ける"],["close","閉める"],["clean","そうじする"],["walk","歩く"],["swim","泳ぐ"],
+      ["sing","歌う"],["dance","おどる"],["draw","（絵を）かく"],["cook","料理する"],["teach","教える"],
+      ["enjoy","楽しむ"],["animal","動物"],["window","窓"],["number","数"],["color","色"]],
+
+  g2:[["travel","旅行する"],["decide","決める"],["arrive","到着する"],["borrow","借りる"],["choose","選ぶ"],
+      ["receive","受け取る"],["invite","招待する"],["introduce","紹介する"],["explain","説明する"],["understand","理解する"],
+      ["remember","覚えている"],["forget","忘れる"],["believe","信じる"],["worry","心配する"],["agree","賛成する"],
+      ["improve","よくする"],["continue","続ける"],["prepare","準備する"],["protect","守る"],["collect","集める"],
+      ["delicious","おいしい"],["difficult","むずかしい"],["important","大切な"],["interesting","おもしろい"],["popular","人気のある"],
+      ["dangerous","危険な"],["careful","注意深い"],["quiet","静かな"],["hungry","おなかがすいた"],["tired","つかれた"],
+      ["angry","おこった"],["surprised","おどろいた"],["excited","わくわくした"],["expensive","高価な"],["foreign","外国の"],
+      ["future","未来"],["culture","文化"],["history","歴史"],["nature","自然"],["environment","環境"],
+      ["problem","問題"],["question","質問"],["answer","答え"],["reason","理由"],["chance","機会"],
+      ["idea","考え"],["experience","経験"],["information","情報"],["message","伝言"],["holiday","休日"],
+      ["weekend","週末"],["festival","祭り"],["contest","コンテスト"],["speech","スピーチ"],["member","一員"],
+      ["village","村"],["mountain","山"],["river","川"],["ocean","大海"],["forest","森"],
+      ["weather","天気"],["season","季節"],["souvenir","おみやげ"],["ticket","切符"],["airport","空港"],
+      ["restaurant","レストラン"],["museum","博物館"],["kitchen","台所"],["garden","庭"],["letter","手紙"],
+      ["newspaper","新聞"],["magazine","雑誌"],["dictionary","辞書"],["computer","コンピュータ"],["machine","機械"],
+      ["bridge","橋"],["hobby","しゅみ"],["dream","夢"],["shoulder","肩"],["kindness","親切"]],
+
+  g3:[["society","社会"],["technology","科学技術"],["communication","意思の伝達"],["opinion","意見"],["opportunity","機会"],
+      ["difference","ちがい"],["development","発展"],["discovery","発見"],["invention","発明"],["research","研究"],
+      ["effort","努力"],["result","結果"],["purpose","目的"],["situation","状況"],["condition","状態"],
+      ["tradition","伝統"],["custom","習慣"],["knowledge","知識"],["courage","勇気"],["freedom","自由"],
+      ["peace","平和"],["disaster","災害"],["damage","被害"],["pollution","汚染"],["energy","エネルギー"],
+      ["resource","資源"],["recycle","再利用する"],["reduce","減らす"],["produce","生産する"],["provide","提供する"],
+      ["support","支える"],["respect","尊敬する"],["realize","気づく"],["imagine","想像する"],["express","表現する"],
+      ["describe","説明する"],["discuss","話し合う"],["suggest","提案する"],["solve","解決する"],["achieve","達成する"],
+      ["succeed","成功する"],["appear","現れる"],["disappear","消える"],["increase","増える"],["decrease","減る"],
+      ["depend","たよる"],["prefer","より好む"],["require","必要とする"],["available","利用できる"],["comfortable","快適な"],
+      ["wonderful","すばらしい"],["terrible","ひどい"],["natural","自然の"],["similar","似ている"],["several","いくつかの"],
+      ["various","さまざまな"],["especially","特に"],["probably","たぶん"],["finally","ついに"],["actually","実際は"],
+      ["however","しかしながら"],["therefore","それゆえ"],["although","～だけれども"],["through","～を通して"],["without","～なしで"],
+      ["instead","その代わりに"],["international","国際的な"],["professional","専門的な"],["scientist","科学者"],["volunteer","ボランティア"],
+      ["neighbor","近所の人"],["government","政府"],["company","会社"],["century","世紀"],["percent","パーセント"],
+      ["billion","10億"],["survive","生きのびる"],["spread","広がる"],["recently","最近"],["exactly","ちょうど"]]
+};
+
+const SENT = {
+  g1:[["I am a student.","私は学生です。"],
+      ["This is my bag.","これは私のかばんです。"],
+      ["She is my friend.","彼女は私の友だちです。"],
+      ["I like music very much.","私は音楽が大好きです。"],
+      ["Do you play tennis?","あなたはテニスをしますか。"],
+      ["He does not eat natto.","彼は納豆を食べません。"],
+      ["I go to school by bike.","私は自転車で学校へ行きます。"],
+      ["What time do you get up?","あなたは何時に起きますか。"],
+      ["I can swim very fast.","私はとても速く泳げます。"],
+      ["Can you help me?","手伝ってくれますか。"],
+      ["She is reading a book.","彼女は本を読んでいます。"],
+      ["We are playing soccer now.","私たちは今サッカーをしています。"],
+      ["I went to the park yesterday.","私は昨日公園へ行きました。"],
+      ["He was very happy.","彼はとてもうれしかったです。"],
+      ["There is a cat under the desk.","机の下にねこがいます。"],
+      ["How many books do you have?","あなたは本を何冊持っていますか。"],
+      ["Let's go to the library.","図書館へ行きましょう。"],
+      ["My birthday is in May.","私の誕生日は5月です。"],
+      ["I want a new computer.","私は新しいコンピュータがほしいです。"],
+      ["Please open the window.","窓を開けてください。"],
+      ["Whose pen is this?","これはだれのペンですか。"],
+      ["I have a lot of homework.","私は宿題がたくさんあります。"],
+      ["What subject do you like?","あなたは何の教科が好きですか。"],
+      ["She practices the piano every day.","彼女は毎日ピアノを練習します。"],
+      ["It is rainy today.","今日は雨です。"]],
+
+  g2:[["I will go to Kyoto next week.","私は来週京都へ行きます。"],
+      ["We are going to visit our teacher.","私たちは先生を訪ねるつもりです。"],
+      ["You must finish your homework.","あなたは宿題を終えなければなりません。"],
+      ["You don't have to worry about it.","それを心配する必要はありません。"],
+      ["I want to be a doctor.","私は医者になりたいです。"],
+      ["It is important to read many books.","たくさんの本を読むことは大切です。"],
+      ["I like playing the guitar.","私はギターをひくことが好きです。"],
+      ["He is taller than his brother.","彼はお兄さんより背が高いです。"],
+      ["This book is the most interesting of all.","この本は全部の中でいちばんおもしろいです。"],
+      ["English is spoken in many countries.","英語は多くの国で話されています。"],
+      ["I think that he is right.","私は彼が正しいと思います。"],
+      ["When I got home, my mother was cooking.","私が家に着いたとき、母は料理をしていました。"],
+      ["If it is sunny tomorrow, we will play outside.","明日晴れたら、外で遊びます。"],
+      ["Could you tell me the way to the station?","駅への道を教えていただけますか。"],
+      ["I have to get up early tomorrow.","私は明日早く起きなければなりません。"],
+      ["My father gave me a nice present.","父は私にすてきなプレゼントをくれました。"],
+      ["Learning a foreign language is fun.","外国語を学ぶことは楽しいです。"],
+      ["He looks very happy today.","彼は今日とてもうれしそうに見えます。"],
+      ["We enjoyed talking with them.","私たちは彼らと話すのを楽しみました。"],
+      ["This temple was built about three hundred years ago.","この寺は約300年前に建てられました。"],
+      ["Which do you like better, tea or coffee?","紅茶とコーヒーではどちらが好きですか。"],
+      ["I was watching TV when he called me.","彼が電話したとき、私はテレビを見ていました。"],
+      ["Please show me your notebook.","あなたのノートを見せてください。"],
+      ["There are many things to do today.","今日はすることがたくさんあります。"],
+      ["She was tired because she studied all night.","一晩中勉強したので、彼女はつかれていました。"]],
+
+  g3:[["I have lived here for ten years.","私は10年間ここに住んでいます。"],
+      ["Have you ever been to Australia?","オーストラリアへ行ったことがありますか。"],
+      ["She has already finished her lunch.","彼女はもう昼食を終えました。"],
+      ["I have never seen such a beautiful sunset.","こんな美しい夕日を見たことがありません。"],
+      ["This is the book which I bought yesterday.","これは私が昨日買った本です。"],
+      ["I have a friend who lives in Canada.","私にはカナダに住んでいる友だちがいます。"],
+      ["The girl playing the piano is my sister.","ピアノをひいている女の子は私の妹です。"],
+      ["I don't know where he lives.","私は彼がどこに住んでいるか知りません。"],
+      ["Do you know what this word means?","この単語が何を意味するか知っていますか。"],
+      ["The song made me happy.","その歌は私を幸せにしました。"],
+      ["My mother told me to clean my room.","母は私に部屋をそうじするように言いました。"],
+      ["If I were a bird, I could fly to you.","もし鳥だったら、あなたのところへ飛んでいけるのに。"],
+      ["I wish I could speak English well.","英語を上手に話せたらいいのに。"],
+      ["It has been raining since this morning.","今朝からずっと雨が降っています。"],
+      ["The language spoken in Brazil is Portuguese.","ブラジルで話されている言語はポルトガル語です。"],
+      ["We should protect the environment for the future.","私たちは未来のために環境を守るべきです。"],
+      ["Technology has changed our lives a lot.","科学技術は私たちの生活を大きく変えました。"],
+      ["I am interested in learning about other cultures.","私は他の文化について学ぶことに興味があります。"],
+      ["Could you tell me how to get to the museum?","博物館への行き方を教えていただけますか。"],
+      ["He is one of the most famous scientists in the world.","彼は世界で最も有名な科学者の一人です。"],
+      ["This problem is too difficult for me to solve.","この問題は難しすぎて私には解けません。"],
+      ["I want you to listen to my speech.","私のスピーチを聞いてほしいです。"],
+      ["She kept working even though she was tired.","彼女はつかれていたのに働き続けました。"],
+      ["Not only children but also adults enjoyed the festival.","子どもだけでなく大人もその祭りを楽しみました。"],
+      ["This is the place that I have wanted to visit.","ここは私が訪れたかった場所です。"]]
+};
+
+/* ==================================================================
+   STATE
+   ================================================================== */
+const S = { level:"g1", mode:"word", len:10 };
+const $ = id => document.getElementById(id);
+
+const LEVELS = [["g1","中1","基本の単語・文"],["g2","中2","不定詞・比較・受動態"],["g3","中3","現在完了・関係代名詞"],["mix","ミックス","3学年ぜんぶ"]];
+const MODES  = [["word","単語","日本語→英単語"],["sent","英文","日本語→英文"]];
+const LENS   = [[10,"10問","ウォームアップ"],[20,"20問","しっかり"],[30,"30問","集中トレ"]];
+
+function buildChips(box, list, key){
+  box.innerHTML = "";
+  list.forEach(([val,label,note])=>{
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.innerHTML = `${label}<small>${note}</small>`;
+    b.setAttribute("aria-pressed", String(S[key]===val));
+    b.onclick = ()=>{ S[key]=val; buildChips(box,list,key); showBest(); };
+    box.appendChild(b);
+  });
+}
+buildChips($("lv"), LEVELS, "level");
+buildChips($("md"), MODES,  "mode");
+buildChips($("ln"), LENS,   "len");
+
+/* ---------- storage (best records) ---------- */
+let records = {};
+const KEY = "eigo-typing:records";
+async function loadRecords(){
+  try{
+    if(window.storage){
+      const r = await window.storage.get(KEY, false);
+      if(r && r.value) records = JSON.parse(r.value);
+    }else{
+      const raw = localStorage.getItem(KEY);
+      if(raw) records = JSON.parse(raw);
+    }
+  }catch(e){ /* まだ記録がない、または保存できない環境 */ }
+  showBest();
+}
+async function saveRecords(){
+  try{
+    if(window.storage) await window.storage.set(KEY, JSON.stringify(records), false);
+    else localStorage.setItem(KEY, JSON.stringify(records));
+  }catch(e){}
+}
+const recKey = ()=> `${S.level}:${S.mode}`;
+function showBest(){
+  const r = records[recKey()];
+  $("best").innerHTML = r
+    ? `この設定のベスト　<b>${r.cpm}</b> 文字/分　・　正確さ <b>${r.acc}%</b>`
+    : `この設定はまだ記録なし。1回目がベストになります。`;
+}
+loadRecords();
+
+/* ---------- sound ---------- */
+let actx = null;
+function beep(freq, dur, vol){
+  if(!$("optSound").checked) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur);
+  }catch(e){}
+}
+
+/* ---------- speech ---------- */
+let voice = null;
+function pickVoice(){
+  if(!window.speechSynthesis) return;
+  const vs = speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  voice = vs.find(v=>/US/i.test(v.lang)) || vs[0] || null;
+}
+pickVoice();
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = pickVoice;
+function speak(text){
+  if(!window.speechSynthesis) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.88; if(voice) u.voice = voice;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ==================================================================
+   SETUP SCREEN — auto-typing demo on the notebook
+   ================================================================== */
+const DEMO = "I can type English.";
+(function demo(){
+  const el = $("demoText");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){ el.textContent = DEMO; return; }
+  let i = 0, dir = 1;
+  setInterval(()=>{
+    el.innerHTML = DEMO.slice(0,i).replace(/ /g,"&nbsp;") +
+      (i < DEMO.length ? '<span style="border-bottom:4px solid var(--pencil);">&nbsp;</span>' : "");
+    i += dir;
+    if(i > DEMO.length){ dir = 0; setTimeout(()=>{ i = 0; dir = 1; }, 1600); }
+  }, 110);
+})();
+
+/* ==================================================================
+   GAME
+   ================================================================== */
+let Q = [], qi = 0, text = "", pos = 0, slipped = [];
+let t0 = 0, tick = null, miss = 0, streak = 0, bestStreak = 0, correct = 0, running = false;
+let perQ = [];
+
+function pool(){
+  const src = S.mode === "word" ? WORDS : SENT;
+  if(S.level === "mix") return [...src.g1, ...src.g2, ...src.g3];
+  return [...src[S.level]];
+}
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function startRound(){
+  const p = shuffle(pool());
+  Q = p.slice(0, Math.min(S.len, p.length));
+  qi = 0; miss = 0; streak = 0; bestStreak = 0; correct = 0; perQ = [];
+  t0 = 0; running = false;
+  $("setup").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("play").classList.remove("hidden");
+  $("book").classList.toggle("hide", $("optHide").checked);
+  $("kind").textContent = S.mode === "word" ? "この意味の英単語を打つ" : "この意味の英文を打つ";
+  buildDots();
+  loadQ();
+  $("catcher").focus({preventScroll:true});
+  clearInterval(tick);
+  tick = setInterval(()=>{ if(running) $("hT").textContent = ((Date.now()-t0)/1000).toFixed(1); }, 100);
+}
+
+function buildDots(){
+  const d = $("dots"); d.innerHTML = "";
+  for(let i=0;i<Q.length;i++){ const s = document.createElement("i"); s.className="dot"; d.appendChild(s); }
+}
+function paintDots(){
+  [...$("dots").children].forEach((el,i)=>{
+    el.className = "dot" + (i<qi ? (perQ[i] && perQ[i].miss ? " miss" : " done") : (i===qi ? " now" : ""));
+  });
+}
+
+function loadQ(){
+  const [en, ja] = Q[qi];
+  text = en; pos = 0; slipped = new Array(en.length).fill(false);
+  $("ja").textContent = ja;
+  $("hQ").textContent = `${qi+1}/${Q.length}`;
+  render();
+  paintDots();
+  if($("optSpeak").checked) speak(en);
+}
+
+function render(){
+  const box = $("target");
+  box.innerHTML = "";
+  let word = null;
+  for(let i=0;i<text.length;i++){
+    const c = text[i];
+    const sp = document.createElement("span");
+    sp.className = "ch " + (i<pos ? (slipped[i] ? "slip" : "done") : (i===pos ? "now" : "todo"));
+    sp.textContent = c === " " ? "\u00A0" : c;
+    if(c === " "){
+      box.appendChild(sp);
+      box.appendChild(document.createElement("wbr"));
+      word = null;
+    }else{
+      if(!word){ word = document.createElement("span"); word.className = "w"; box.appendChild(word); }
+      word.appendChild(sp);
+    }
+  }
+}
+
+function sameChar(a, b){
+  if($("optCase").checked) return a === b;
+  return a.toLowerCase() === b.toLowerCase();
+}
+
+function typeChar(c){
+  if(!running){ running = true; t0 = Date.now(); }
+  if(sameChar(c, text[pos])){
+    pos++; correct++; streak++; bestStreak = Math.max(bestStreak, streak);
+    $("hS").textContent = streak;
+    beep(pos === text.length ? 880 : 660, 0.05, 0.05);
+    render();
+    if(pos === text.length) finishQ();
+  }else{
+    miss++; streak = 0; slipped[pos] = true;
+    $("hS").textContent = 0;
+    $("hM").textContent = miss;
+    $("cellMiss").classList.add("bad");
+    beep(180, 0.11, 0.07);
+    const b = $("book");
+    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+  }
+}
+
+function finishQ(){
+  perQ[qi] = { en:text, ja:Q[qi][1], miss: slipped.filter(Boolean).length };
+  beep(1040, 0.09, 0.06);
+  qi++;
+  if(qi >= Q.length){ setTimeout(endRound, 260); return; }
+  setTimeout(loadQ, 300);
+}
+
+document.addEventListener("keydown", e=>{
+  if($("play").classList.contains("hidden")) return;
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  if(e.key === "Escape"){ toSetup(); return; }
+  if(e.key === "Backspace"){
+    e.preventDefault();
+    if(pos > 0){ pos--; slipped[pos] = false; render(); }
+    return;
+  }
+  if(e.key === "Tab"){ e.preventDefault(); revealHint(); return; }
+  if(e.key.length !== 1) return;
+  e.preventDefault();
+  typeChar(e.key);
+});
+// mobile: keep the soft keyboard up
+$("catcher").addEventListener("input", e=>{
+  const v = e.target.value;
+  for(const c of v) typeChar(c);
+  e.target.value = "";
+});
+$("play").addEventListener("click", e=>{
+  if(e.target.closest("button")) return;
+  $("catcher").focus({preventScroll:true});
+});
+
+let hintTimer = null;
+function revealHint(){
+  if(!$("optHide").checked) return;
+  $("book").classList.remove("hide");
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(()=> $("book").classList.add("hide"), 1500);
+}
+$("hint").onclick = revealHint;
+$("say").onclick = ()=>{ speak(text); $("catcher").focus({preventScroll:true}); };
+$("quit").onclick = toSetup;
+
+function toSetup(){
+  clearInterval(tick); running = false;
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  $("play").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+  $("cellMiss").classList.remove("bad");
+  $("hM").textContent = "0"; $("hS").textContent = "0"; $("hT").textContent = "0.0";
+  showBest();
+}
+
+/* ---------- result ---------- */
+function endRound(){
+  clearInterval(tick);
+  const sec = Math.max((Date.now()-t0)/1000, 0.1);
+  const cpm = Math.round(correct / (sec/60));
+  const acc = Math.round(correct / Math.max(correct + miss, 1) * 1000)/10;
+
+  $("play").classList.add("hidden");
+  $("result").classList.remove("hidden");
+
+  $("sSpeed").innerHTML = `${cpm}<em>文字/分</em>`;
+  $("sAcc").innerHTML   = `${acc}<em>%</em>`;
+  $("sTime").innerHTML  = `${sec.toFixed(1)}<em>秒</em>`;
+  $("sChar").innerHTML  = `${correct}<em>文字</em>`;
+
+  const score = cpm * (acc/100);
+  let rank = "C", note = "まずは1日1セット。指がおぼえたら一気に伸びます。";
+  if(score >= 200){ rank = "S"; note = "全国大会レベル。速さも正確さも文句なし。"; }
+  else if(score >= 140){ rank = "A"; note = "そうとう速い。次は英語をかくすチャレンジへ。"; }
+  else if(score >= 90){ rank = "B"; note = "いいペース。ミスを減らすとAが見えます。"; }
+  else if(score >= 50){ rank = "C"; note = "順調です。同じ問題をもう1回まわすと定着します。"; }
+  else { rank = "D"; note = "まずはホームポジションから。ゆっくり正確に。"; }
+  $("rank").textContent = rank;
+  $("rankNote").textContent = `${note}　最高れんぞく ${bestStreak} 文字`;
+
+  const bad = perQ.filter(q => q && q.miss > 0).sort((a,b)=>b.miss-a.miss).slice(0,8);
+  const rv = $("review");
+  if(bad.length){
+    rv.innerHTML = `<h2>まちがえたところ</h2><ul>${bad.map(q=>
+      `<li><span class="en">${esc(q.en)}</span><span class="ja">${esc(q.ja)}</span><span class="n">${q.miss} ミス</span></li>`
+    ).join("")}</ul>`;
+  }else{
+    rv.innerHTML = `<h2>まちがえたところ</h2><p class="allgood">ノーミス。つづりが完全に入っています。</p>`;
+  }
+
+  const key = recKey(), old = records[key];
+  if(!old || cpm > old.cpm){ records[key] = { cpm, acc }; saveRecords(); }
+}
+function esc(s){ return s.replace(/[&<>]/g, m=>({ "&":"&amp;","<":"&lt;",">":"&gt;" }[m])); }
+
+$("go").onclick    = startRound;
+$("again").onclick = startRound;
+$("back").onclick  = toSetup;
+</script>
