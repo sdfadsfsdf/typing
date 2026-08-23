@@ -4,7 +4,7 @@
 日本語を見て、読み上げられる英語を聞きながら、そのまま打ちます。
 間違えた文字では先に進めないので、あやふやなスペルがその場で直ります。
 
-**公開URL:** https://USERNAME.github.io/eigo-typing/
+**公開URL:** https://sdfadsfsdf.github.io/eigo-typing/
 
 ## できること
 
